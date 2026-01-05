@@ -1,0 +1,3942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberArmor Suite | النظام الأمني المتكامل</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== CSS Reset & Variables ===== */
+:root {
+--primary: #0ea5e9;
+--primary-dark: #0284c7;
+--primary-light: #38bdf8;
+--secondary: #8b5cf6;
+--secondary-dark: #7c3aed;
+--accent: #f59e0b;
+--danger: #ef4444;
+--success: #10b981;
+--warning: #f59e0b;
+--info: #3b82f6;
+
+--dark-1: #0f172a;
+--dark-2: #1e293b;
+--dark-3: #334155;
+--dark-4: #475569;
+
+--light-1: #f8fafc;
+--light-2: #f1f5f9;
+--light-3: #e2e8f0;
+--light-4: #cbd5e1;
+
+--gradient-primary: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%);
+--gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+--gradient-accent: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+
+--shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+--shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+--shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+--shadow-xl: 0 16px 48px rgba(0,0,0,0.2);
+
+--radius-sm: 8px;
+--radius-md: 12px;
+--radius-lg: 16px;
+--radius-xl: 24px;
+--radius-full: 9999px;
+
+--transition-fast: 0.2s ease;
+--transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+--transition-slow: 0.5s ease;
+
+--sidebar-width: 280px;
+--header-height: 70px;
+}
+
+[data-theme="dark"] {
+--bg-primary: var(--dark-1);
+--bg-secondary: var(--dark-2);
+--bg-tertiary: var(--dark-3);
+--text-primary: var(--light-1);
+--text-secondary: var(--light-3);
+--text-muted: var(--light-4);
+--border-color: var(--dark-4);
+}
+
+[data-theme="light"] {
+--bg-primary: var(--light-1);
+--bg-secondary: var(--light-2);
+--bg-tertiary: var(--light-3);
+--text-primary: var(--dark-1);
+--text-secondary: var(--dark-3);
+--text-muted: var(--dark-4);
+--border-color: var(--light-4);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Cairo', 'Almarai', sans-serif;
+background: var(--bg-primary);
+color: var(--text-primary);
+line-height: 1.6;
+direction: rtl;
+overflow-x: hidden;
+transition: background var(--transition-normal), color var(--transition-normal);
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+font-family: 'Almarai', sans-serif;
+font-weight: 800;
+line-height: 1.3;
+}
+
+h1 {
+font-size: 2.5rem;
+background: var(--gradient-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+h2 {
+font-size: 2rem;
+color: var(--text-primary);
+}
+
+h3 {
+font-size: 1.5rem;
+color: var(--text-primary);
+}
+
+.gradient-text {
+background: var(--gradient-primary);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+/* ===== Layout ===== */
+.container {
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+.section {
+padding: 80px 0;
+}
+
+.section-header {
+text-align: center;
+margin-bottom: 60px;
+}
+
+.section-header h2 {
+margin-bottom: 16px;
+}
+
+.section-header p {
+color: var(--text-secondary);
+font-size: 1.1rem;
+max-width: 600px;
+margin: 0 auto;
+}
+
+/* ===== Preloader ===== */
+#preloader {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: var(--dark-1);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.preloader-content {
+text-align: center;
+}
+
+.preloader-logo {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 20px;
+margin-bottom: 40px;
+}
+
+.preloader-logo i {
+font-size: 4rem;
+color: var(--primary);
+animation: pulse 2s infinite;
+}
+
+.preloader-logo h1 {
+font-size: 3rem;
+}
+
+.preloader-spinner {
+width: 60px;
+height: 60px;
+border: 4px solid rgba(14, 165, 233, 0.1);
+border-top-color: var(--primary);
+border-radius: 50%;
+margin: 0 auto 20px;
+animation: spin 1s linear infinite;
+}
+
+.preloader-text {
+color: var(--light-3);
+font-size: 1.1rem;
+margin-bottom: 20px;
+}
+
+.preloader-progress {
+width: 300px;
+height: 6px;
+background: rgba(255, 255, 255, 0.1);
+border-radius: 3px;
+overflow: hidden;
+margin: 0 auto;
+}
+
+.preloader-progress-bar {
+height: 100%;
+width: 0%;
+background: var(--gradient-primary);
+transition: width 0.3s ease;
+}
+
+/* ===== Header ===== */
+.main-header {
+position: fixed;
+top: 0;
+right: 0;
+left: 0;
+height: var(--header-height);
+background: rgba(15, 23, 42, 0.9);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+z-index: 1000;
+display: flex;
+align-items: center;
+transition: all var(--transition-normal);
+}
+
+.header-container {
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%;
+}
+
+.logo {
+display: flex;
+align-items: center;
+gap: 12px;
+text-decoration: none;
+}
+
+.logo-icon {
+width: 40px;
+height: 40px;
+background: var(--gradient-primary);
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 1.2rem;
+}
+
+.logo-text h2 {
+font-size: 1.5rem;
+margin: 0;
+color: white;
+}
+
+.logo-text p {
+font-size: 0.8rem;
+color: var(--light-3);
+margin: 0;
+}
+
+.nav-links {
+display: flex;
+gap: 30px;
+list-style: none;
+}
+
+.nav-link {
+color: var(--light-3);
+text-decoration: none;
+font-weight: 600;
+font-size: 1rem;
+padding: 8px 16px;
+border-radius: var(--radius-full);
+transition: all var(--transition-normal);
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.nav-link:hover, .nav-link.active {
+color: white;
+background: rgba(14, 165, 233, 0.1);
+transform: translateY(-2px);
+}
+
+.nav-link i {
+font-size: 1.1rem;
+}
+
+.header-actions {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.theme-toggle {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.1);
+border: none;
+color: var(--light-3);
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all var(--transition-normal);
+}
+
+.theme-toggle:hover {
+background: rgba(14, 165, 233, 0.2);
+color: white;
+transform: rotate(30deg);
+}
+
+/* ===== Hero Section ===== */
+.hero {
+padding-top: calc(var(--header-height) + 80px);
+padding-bottom: 80px;
+background: var(--gradient-dark);
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: '';
+position: absolute;
+top: 0;
+right: 0;
+width: 100%;
+height: 100%;
+background: radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+}
+
+.hero-content {
+position: relative;
+z-index: 1;
+text-align: center;
+max-width: 800px;
+margin: 0 auto;
+}
+
+.hero h1 {
+font-size: 3.5rem;
+margin-bottom: 20px;
+line-height: 1.2;
+}
+
+.hero p {
+font-size: 1.2rem;
+color: var(--light-3);
+margin-bottom: 40px;
+line-height: 1.8;
+}
+
+.hero-stats {
+display: flex;
+justify-content: center;
+gap: 40px;
+margin-top: 60px;
+flex-wrap: wrap;
+}
+
+.stat-item {
+text-align: center;
+}
+
+.stat-number {
+display: block;
+font-size: 2.5rem;
+font-weight: 800;
+color: var(--primary);
+margin-bottom: 8px;
+}
+
+.stat-label {
+color: var(--light-3);
+font-size: 0.9rem;
+}
+
+/* ===== Tools Grid ===== */
+.tools-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+margin-top: 40px;
+}
+
+.tool-card {
+background: var(--bg-secondary);
+border-radius: var(--radius-lg);
+padding: 30px;
+transition: all var(--transition-normal);
+border: 1px solid var(--border-color);
+position: relative;
+overflow: hidden;
+}
+
+.tool-card::before {
+content: '';
+position: absolute;
+top: 0;
+right: 0;
+width: 100%;
+height: 4px;
+background: var(--gradient-primary);
+transform: translateX(100%);
+transition: transform var(--transition-normal);
+}
+
+.tool-card:hover {
+transform: translateY(-10px);
+box-shadow: var(--shadow-xl);
+}
+
+.tool-card:hover::before {
+transform: translateX(0);
+}
+
+.tool-icon {
+width: 70px;
+height: 70px;
+background: rgba(14, 165, 233, 0.1);
+border-radius: var(--radius-lg);
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 20px;
+font-size: 1.8rem;
+color: var(--primary);
+}
+
+.tool-card h3 {
+margin-bottom: 15px;
+font-size: 1.4rem;
+}
+
+.tool-card p {
+color: var(--text-secondary);
+margin-bottom: 20px;
+}
+
+.tool-features {
+list-style: none;
+margin-bottom: 20px;
+}
+
+.tool-features li {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 10px;
+color: var(--text-secondary);
+}
+
+.tool-features li i {
+color: var(--success);
+}
+
+.tool-btn {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 12px 24px;
+background: var(--gradient-primary);
+color: white;
+border: none;
+border-radius: var(--radius-full);
+font-weight: 600;
+cursor: pointer;
+transition: all var(--transition-normal);
+text-decoration: none;
+}
+
+.tool-btn:hover {
+transform: translateY(-2px);
+box-shadow: var(--shadow-md);
+}
+
+/* ===== Tool Sections ===== */
+.tool-section {
+display: none;
+animation: fadeIn 0.5s ease;
+}
+
+.tool-section.active {
+display: block;
+}
+
+.tool-container {
+background: var(--bg-secondary);
+border-radius: var(--radius-xl);
+padding: 40px;
+margin-top: 30px;
+border: 1px solid var(--border-color);
+}
+
+.tool-header {
+margin-bottom: 30px;
+}
+
+.tool-header h2 {
+display: flex;
+align-items: center;
+gap: 15px;
+margin-bottom: 10px;
+}
+
+.tool-header p {
+color: var(--text-secondary);
+font-size: 1.1rem;
+}
+
+/* ===== Password Generator ===== */
+.generator-controls {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 30px;
+margin-bottom: 30px;
+}
+
+.control-group {
+background: var(--bg-tertiary);
+padding: 25px;
+border-radius: var(--radius-lg);
+}
+
+.control-group label {
+display: block;
+margin-bottom: 15px;
+font-weight: 600;
+color: var(--text-primary);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.range-container {
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.range-slider {
+flex: 1;
+height: 8px;
+-webkit-appearance: none;
+background: var(--border-color);
+border-radius: 4px;
+outline: none;
+}
+
+.range-slider::-webkit-slider-thumb {
+-webkit-appearance: none;
+width: 24px;
+height: 24px;
+background: var(--primary);
+border-radius: 50%;
+cursor: pointer;
+border: 3px solid white;
+box-shadow: var(--shadow-md);
+}
+
+.range-value {
+font-size: 1.2rem;
+font-weight: 700;
+color: var(--primary);
+min-width: 40px;
+text-align: center;
+}
+
+.checkbox-group {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.checkbox-item {
+display: flex;
+align-items: center;
+gap: 12px;
+cursor: pointer;
+}
+
+.checkbox-item input {
+display: none;
+}
+
+.checkbox-custom {
+width: 22px;
+height: 22px;
+border: 2px solid var(--border-color);
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all var(--transition-normal);
+}
+
+.checkbox-item input:checked + .checkbox-custom {
+background: var(--primary);
+border-color: var(--primary);
+}
+
+.checkbox-item input:checked + .checkbox-custom::after {
+content: '✓';
+color: white;
+font-weight: bold;
+}
+
+.password-output {
+background: var(--bg-tertiary);
+border-radius: var(--radius-lg);
+padding: 30px;
+margin-bottom: 30px;
+}
+
+.password-display {
+display: flex;
+gap: 15px;
+margin-bottom: 25px;
+}
+
+.password-display input {
+flex: 1;
+padding: 20px;
+font-size: 1.2rem;
+font-family: monospace;
+background: var(--bg-secondary);
+border: 2px solid var(--border-color);
+border-radius: var(--radius-md);
+color: var(--text-primary);
+text-align: center;
+letter-spacing: 2px;
+}
+
+.password-display input:focus {
+outline: none;
+border-color: var(--primary);
+box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.password-actions {
+display: flex;
+gap: 10px;
+}
+
+.password-action-btn {
+width: 50px;
+height: 50px;
+border-radius: var(--radius-md);
+background: var(--bg-secondary);
+border: 2px solid var(--border-color);
+color: var(--text-secondary);
+cursor: pointer;
+transition: all var(--transition-normal);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+}
+
+.password-action-btn:hover {
+background: var(--primary);
+color: white;
+border-color: var(--primary);
+transform: translateY(-2px);
+}
+
+.strength-meter {
+margin-bottom: 20px;
+}
+
+.strength-header {
+display: flex;
+justify-content: space-between;
+margin-bottom: 10px;
+}
+
+.strength-bar {
+height: 10px;
+background: var(--border-color);
+border-radius: 5px;
+overflow: hidden;
+}
+
+.strength-fill {
+height: 100%;
+width: 0%;
+background: var(--danger);
+border-radius: 5px;
+transition: all var(--transition-normal);
+}
+
+.strength-fill.good {
+background: var(--warning);
+}
+
+.strength-fill.strong {
+background: var(--success);
+}
+
+.strength-fill.excellent {
+background: var(--primary);
+}
+
+.password-info {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+}
+
+.info-item {
+display: flex;
+align-items: center;
+gap: 15px;
+padding: 15px;
+background: var(--bg-secondary);
+border-radius: var(--radius-md);
+}
+
+.info-item i {
+font-size: 1.5rem;
+color: var(--primary);
+}
+
+.info-content h4 {
+font-size: 0.9rem;
+color: var(--text-secondary);
+margin-bottom: 5px;
+}
+
+.info-content p {
+font-size: 1.1rem;
+font-weight: 600;
+color: var(--text-primary);
+}
+
+/* ===== Encryption Tool ===== */
+.encryption-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 30px;
+}
+
+.encryption-side {
+display: flex;
+flex-direction: column;
+gap: 25px;
+}
+
+.algorithm-selector {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 15px;
+}
+
+.algorithm-option {
+background: var(--bg-tertiary);
+padding: 20px;
+border-radius: var(--radius-md);
+cursor: pointer;
+transition: all var(--transition-normal);
+border: 2px solid transparent;
+text-align: center;
+}
+
+.algorithm-option:hover {
+border-color: var(--primary);
+transform: translateY(-2px);
+}
+
+.algorithm-option.selected {
+border-color: var(--primary);
+background: rgba(14, 165, 233, 0.1);
+}
+
+.algorithm-option i {
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 10px;
+}
+
+.text-area-container {
+position: relative;
+flex: 1;
+}
+
+.text-area {
+width: 100%;
+min-height: 200px;
+padding: 20px;
+background: var(--bg-tertiary);
+border: 2px solid var(--border-color);
+border-radius: var(--radius-md);
+color: var(--text-primary);
+font-family: 'Cairo', monospace;
+font-size: 1rem;
+resize: vertical;
+transition: border-color var(--transition-normal);
+}
+
+.text-area:focus {
+outline: none;
+border-color: var(--primary);
+}
+
+.text-stats {
+position: absolute;
+bottom: 10px;
+left: 10px;
+display: flex;
+gap: 15px;
+font-size: 0.9rem;
+color: var(--text-secondary);
+}
+
+.encryption-actions {
+display: flex;
+gap: 15px;
+}
+
+.btn {
+padding: 15px 30px;
+border-radius: var(--radius-full);
+border: none;
+font-weight: 600;
+font-size: 1rem;
+cursor: pointer;
+transition: all var(--transition-normal);
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+
+.btn-primary {
+background: var(--gradient-primary);
+color: white;
+}
+
+.btn-primary:hover {
+transform: translateY(-2px);
+box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+background: var(--bg-tertiary);
+color: var(--text-primary);
+border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+background: var(--primary);
+color: white;
+border-color: var(--primary);
+}
+
+/* ===== Password Checker ===== */
+.checker-container {
+max-width: 800px;
+margin: 0 auto;
+}
+
+.checker-input {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+margin-bottom: 30px;
+}
+
+.password-input-group {
+display: flex;
+gap: 15px;
+margin-bottom: 20px;
+}
+
+.password-input-group input {
+flex: 1;
+padding: 20px;
+font-size: 1.1rem;
+background: var(--bg-secondary);
+border: 2px solid var(--border-color);
+border-radius: var(--radius-md);
+color: var(--text-primary);
+}
+
+.checker-results {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+}
+
+.score-display {
+text-align: center;
+margin-bottom: 40px;
+}
+
+.score-circle {
+position: relative;
+width: 200px;
+height: 200px;
+margin: 0 auto 20px;
+}
+
+.score-circle svg {
+width: 100%;
+height: 100%;
+transform: rotate(-90deg);
+}
+
+.score-circle circle {
+fill: none;
+stroke-width: 10;
+stroke-linecap: round;
+}
+
+.score-circle-bg {
+stroke: var(--border-color);
+}
+
+.score-circle-fill {
+stroke: var(--primary);
+stroke-dasharray: 565;
+stroke-dashoffset: 565;
+transition: stroke-dashoffset 1s ease;
+}
+
+.score-text {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+text-align: center;
+}
+
+.score-value {
+font-size: 3rem;
+font-weight: 800;
+color: var(--text-primary);
+display: block;
+line-height: 1;
+}
+
+.score-label {
+color: var(--text-secondary);
+font-size: 1rem;
+}
+
+.analysis-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 20px;
+margin-top: 30px;
+}
+
+.analysis-item {
+background: var(--bg-secondary);
+padding: 25px;
+border-radius: var(--radius-md);
+border-right: 4px solid var(--primary);
+}
+
+.analysis-item.weak {
+border-right-color: var(--danger);
+}
+
+.analysis-item.strong {
+border-right-color: var(--success);
+}
+
+.analysis-item i {
+font-size: 1.5rem;
+margin-bottom: 15px;
+color: var(--primary);
+}
+
+.analysis-item.weak i {
+color: var(--danger);
+}
+
+.analysis-item.strong i {
+color: var(--success);
+}
+
+.analysis-item h4 {
+margin-bottom: 10px;
+font-size: 1.1rem;
+}
+
+.analysis-item p {
+color: var(--text-secondary);
+font-size: 0.95rem;
+line-height: 1.6;
+}
+
+/* ===== Port Scanner ===== */
+.scanner-container {
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.scanner-controls {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+margin-bottom: 30px;
+}
+
+.control-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+margin-bottom: 25px;
+}
+
+.input-group {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.input-group label {
+font-weight: 600;
+color: var(--text-primary);
+}
+
+.input-group input, .input-group select {
+padding: 15px;
+background: var(--bg-secondary);
+border: 2px solid var(--border-color);
+border-radius: var(--radius-md);
+color: var(--text-primary);
+font-family: inherit;
+font-size: 1rem;
+}
+
+.input-group input:focus, .input-group select:focus {
+outline: none;
+border-color: var(--primary);
+}
+
+.scanner-progress {
+margin: 30px 0;
+}
+
+.progress-bar {
+height: 10px;
+background: var(--border-color);
+border-radius: 5px;
+overflow: hidden;
+margin-bottom: 10px;
+}
+
+.progress-fill {
+height: 100%;
+width: 0%;
+background: var(--gradient-primary);
+border-radius: 5px;
+transition: width 0.3s ease;
+}
+
+.progress-info {
+display: flex;
+justify-content: space-between;
+font-size: 0.9rem;
+color: var(--text-secondary);
+}
+
+.ports-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+gap: 15px;
+margin-top: 30px;
+}
+
+.port-item {
+background: var(--bg-secondary);
+padding: 20px;
+border-radius: var(--radius-md);
+text-align: center;
+border: 2px solid transparent;
+transition: all var(--transition-normal);
+}
+
+.port-item.open {
+border-color: var(--success);
+background: rgba(16, 185, 129, 0.1);
+}
+
+.port-item.closed {
+border-color: var(--danger);
+background: rgba(239, 68, 68, 0.1);
+}
+
+.port-number {
+font-family: monospace;
+font-size: 1.3rem;
+font-weight: 700;
+color: var(--text-primary);
+margin-bottom: 5px;
+}
+
+.port-status {
+font-size: 0.8rem;
+font-weight: 600;
+padding: 4px 12px;
+border-radius: 20px;
+display: inline-block;
+}
+
+.port-status.open {
+background: var(--success);
+color: white;
+}
+
+.port-status.closed {
+background: var(--danger);
+color: white;
+}
+
+/* ===== Attack Simulator ===== */
+.attack-simulator {
+max-width: 900px;
+margin: 0 auto;
+}
+
+.attack-controls {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+margin-bottom: 30px;
+}
+
+.attack-type-selector {
+display: flex;
+gap: 15px;
+margin-bottom: 25px;
+flex-wrap: wrap;
+}
+
+.attack-type {
+flex: 1;
+min-width: 200px;
+padding: 25px;
+background: var(--bg-secondary);
+border: 2px solid var(--border-color);
+border-radius: var(--radius-md);
+cursor: pointer;
+transition: all var(--transition-normal);
+text-align: center;
+}
+
+.attack-type:hover {
+border-color: var(--primary);
+transform: translateY(-2px);
+}
+
+.attack-type.selected {
+border-color: var(--primary);
+background: rgba(14, 165, 233, 0.1);
+}
+
+.attack-type i {
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 15px;
+}
+
+.attack-log {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+max-height: 400px;
+overflow-y: auto;
+margin-bottom: 30px;
+}
+
+.log-entry {
+padding: 15px;
+background: var(--bg-secondary);
+border-radius: var(--radius-md);
+margin-bottom: 10px;
+font-family: monospace;
+border-left: 4px solid var(--border-color);
+}
+
+.log-entry.success {
+border-left-color: var(--success);
+background: rgba(16, 185, 129, 0.1);
+}
+
+.log-entry.failed {
+border-left-color: var(--danger);
+background: rgba(239, 68, 68, 0.1);
+}
+
+.log-time {
+color: var(--text-secondary);
+font-size: 0.9rem;
+margin-left: 10px;
+}
+
+.log-message {
+color: var(--text-primary);
+}
+
+.attack-stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+}
+
+.stat-card {
+background: var(--bg-tertiary);
+padding: 25px;
+border-radius: var(--radius-md);
+text-align: center;
+}
+
+.stat-card i {
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 15px;
+}
+
+.stat-value {
+font-size: 2rem;
+font-weight: 800;
+color: var(--text-primary);
+display: block;
+margin-bottom: 5px;
+}
+
+.stat-label {
+color: var(--text-secondary);
+font-size: 0.9rem;
+}
+
+/* ===== Steganography ===== */
+.steg-container {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 30px;
+}
+
+.upload-area {
+border: 3px dashed var(--border-color);
+border-radius: var(--radius-lg);
+padding: 60px 30px;
+text-align: center;
+cursor: pointer;
+transition: all var(--transition-normal);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+
+.upload-area:hover {
+border-color: var(--primary);
+background: rgba(14, 165, 233, 0.05);
+}
+
+.upload-area i {
+font-size: 4rem;
+color: var(--primary);
+}
+
+.upload-area p {
+color: var(--text-secondary);
+font-size: 1.1rem;
+}
+
+.image-preview {
+width: 100%;
+max-width: 400px;
+height: 300px;
+background: var(--bg-tertiary);
+border-radius: var(--radius-md);
+overflow: hidden;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.image-preview img {
+max-width: 100%;
+max-height: 100%;
+object-fit: contain;
+display: none;
+}
+
+.image-preview i {
+font-size: 4rem;
+color: var(--border-color);
+}
+
+.steg-info {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 20px;
+margin-top: 30px;
+}
+
+.info-box {
+background: var(--bg-tertiary);
+padding: 25px;
+border-radius: var(--radius-md);
+text-align: center;
+}
+
+.info-box i {
+font-size: 2rem;
+color: var(--primary);
+margin-bottom: 15px;
+}
+
+.info-box h4 {
+margin-bottom: 10px;
+font-size: 1rem;
+color: var(--text-secondary);
+}
+
+.info-box p {
+font-size: 1.2rem;
+font-weight: 600;
+color: var(--text-primary);
+}
+
+/* ===== Firewall ===== */
+.firewall-container {
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.firewall-status {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+margin-bottom: 30px;
+}
+
+.status-header {
+display: flex;
+align-items: center;
+gap: 20px;
+margin-bottom: 25px;
+}
+
+.status-indicator {
+width: 20px;
+height: 20px;
+border-radius: 50%;
+background: var(--success);
+position: relative;
+}
+
+.status-indicator::after {
+content: '';
+position: absolute;
+top: -4px;
+left: -4px;
+right: -4px;
+bottom: -4px;
+border-radius: 50%;
+background: var(--success);
+opacity: 0.4;
+animation: pulse 2s infinite;
+}
+
+.status-indicator.offline {
+background: var(--danger);
+}
+
+.status-indicator.offline::after {
+background: var(--danger);
+}
+
+.rules-container {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+margin-bottom: 30px;
+}
+
+.rules-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 20px;
+}
+
+.rules-table th, .rules-table td {
+padding: 15px;
+text-align: right;
+border-bottom: 1px solid var(--border-color);
+}
+
+.rules-table th {
+background: var(--bg-secondary);
+color: var(--text-primary);
+font-weight: 600;
+}
+
+.rules-table tr:hover {
+background: var(--bg-secondary);
+}
+
+.rule-type {
+padding: 6px 15px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 600;
+}
+
+.rule-type.allow {
+background: rgba(16, 185, 129, 0.2);
+color: var(--success);
+}
+
+.rule-type.deny {
+background: rgba(239, 68, 68, 0.2);
+color: var(--danger);
+}
+
+.firewall-log {
+background: var(--bg-tertiary);
+padding: 30px;
+border-radius: var(--radius-lg);
+max-height: 400px;
+overflow-y: auto;
+}
+
+.log-item {
+padding: 15px;
+background: var(--bg-secondary);
+border-radius: var(--radius-md);
+margin-bottom: 10px;
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.log-item i {
+font-size: 1.2rem;
+color: var(--text-secondary);
+}
+
+.log-item.allowed i {
+color: var(--success);
+}
+
+.log-item.blocked i {
+color: var(--danger);
+}
+
+.log-content {
+flex: 1;
+}
+
+.log-content p {
+color: var(--text-primary);
+margin-bottom: 5px;
+}
+
+.log-time {
+color: var(--text-secondary);
+font-size: 0.8rem;
+}
+
+/* ===== Footer ===== */
+.main-footer {
+background: var(--gradient-dark);
+padding: 80px 0 40px;
+margin-top: 100px;
+}
+
+.footer-content {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+margin-bottom: 60px;
+}
+
+.footer-column h3 {
+color: white;
+margin-bottom: 25px;
+font-size: 1.3rem;
+}
+
+.footer-links {
+list-style: none;
+}
+
+.footer-links li {
+margin-bottom: 15px;
+}
+
+.footer-links a {
+color: var(--light-3);
+text-decoration: none;
+transition: color var(--transition-normal);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.footer-links a:hover {
+color: var(--primary);
+transform: translateX(-5px);
+}
+
+.footer-bottom {
+text-align: center;
+padding-top: 40px;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+color: var(--light-3);
+font-size: 0.9rem;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+@keyframes slideIn {
+from { transform: translateX(-100%); opacity: 0; }
+to { transform: translateX(0); opacity: 1; }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+.nav-links {
+display: none;
+}
+
+.hero h1 {
+font-size: 2.8rem;
+}
+
+.tools-grid {
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+}
+
+@media (max-width: 768px) {
+h1 {
+font-size: 2rem;
+}
+
+h2 {
+font-size: 1.6rem;
+}
+
+.section {
+padding: 60px 0;
+}
+
+.hero {
+padding-top: calc(var(--header-height) + 60px);
+}
+
+.hero h1 {
+font-size: 2.2rem;
+}
+
+.hero-stats {
+gap: 30px;
+}
+
+.stat-number {
+font-size: 2rem;
+}
+
+.tool-container {
+padding: 25px;
+}
+
+.encryption-container {
+grid-template-columns: 1fr;
+}
+
+.generator-controls {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 480px) {
+.container {
+padding: 0 15px;
+}
+
+.hero h1 {
+font-size: 1.8rem;
+}
+
+.hero p {
+font-size: 1rem;
+}
+
+.hero-stats {
+gap: 20px;
+}
+
+.stat-item {
+flex: 1;
+min-width: 120px;
+}
+
+.btn {
+padding: 12px 24px;
+font-size: 0.9rem;
+}
+
+.password-display {
+flex-direction: column;
+}
+
+.password-actions {
+justify-content: center;
+}
+}
+
+/* ===== Utility Classes ===== */
+.hidden {
+display: none !important;
+}
+
+.flex {
+display: flex;
+}
+
+.flex-center {
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.grid {
+display: grid;
+}
+
+.text-center {
+text-align: center;
+}
+
+.mb-1 { margin-bottom: 10px; }
+.mb-2 { margin-bottom: 20px; }
+.mb-3 { margin-bottom: 30px; }
+.mb-4 { margin-bottom: 40px; }
+
+.mt-1 { margin-top: 10px; }
+.mt-2 { margin-top: 20px; }
+.mt-3 { margin-top: 30px; }
+.mt-4 { margin-top: 40px; }
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+width: 10px;
+}
+
+::-webkit-scrollbar-track {
+background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+background: var(--primary);
+border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: var(--primary-dark);
+}
+</style>
+</head>
+<body>
+<!-- Preloader -->
+<div id="preloader">
+<div class="preloader-content">
+<div class="preloader-logo">
+<i class="fas fa-shield-alt"></i>
+<h1>CyberArmor</h1>
+</div>
+<div class="preloader-spinner"></div>
+<p class="preloader-text">جاري تحميل النظام الأمني...</p>
+<div class="preloader-progress">
+<div class="preloader-progress-bar" id="preloaderProgress"></div>
+</div>
+</div>
+</div>
+
+<!-- Header -->
+<header class="main-header">
+<div class="container header-container">
+<a href="#" class="logo">
+<div class="logo-icon">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div class="logo-text">
+<h2>CyberArmor</h2>
+<p>النظام الأمني المتكامل</p>
+</div>
+</a>
+
+<nav>
+<ul class="nav-links">
+<li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> الرئيسية</a></li>
+<li><a href="#tools" class="nav-link"><i class="fas fa-tools"></i> الأدوات</a></li>
+<li><a href="#password-generator" class="nav-link"><i class="fas fa-key"></i> مولد كلمات المرور</a></li>
+<li><a href="#encryption" class="nav-link"><i class="fas fa-lock"></i> التشفير</a></li>
+<li><a href="#password-checker" class="nav-link"><i class="fas fa-shield-check"></i> فحص كلمات المرور</a></li>
+</ul>
+</nav>
+
+<div class="header-actions">
+<button class="theme-toggle" id="themeToggle">
+<i class="fas fa-moon"></i>
+</button>
+</div>
+</div>
+</header>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+<div class="container">
+<div class="hero-content">
+<h1>حماية متكاملة للبيانات والخصوصية</h1>
+<p>CyberArmor يوفر مجموعة شاملة من الأدوات الأمنية المتقدمة لحماية بياناتك وخصوصيتك. كل الأدوات تعمل محلياً على جهازك دون الحاجة لاتصال بالإنترنت.</p>
+
+<div class="hero-stats">
+<div class="stat-item">
+<span class="stat-number">7</span>
+<span class="stat-label">أدوات أمنية</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">100%</span>
+<span class="stat-label">حماية محلية</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">256-bit</span>
+<span class="stat-label">تشفير متقدم</span>
+</div>
+<div class="stat-item">
+<span class="stat-number">24/7</span>
+<span class="stat-label">جاهزية دائمة</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Tools Section -->
+<section id="tools" class="section">
+<div class="container">
+<div class="section-header">
+<h2>مجموعة أدواتنا الأمنية</h2>
+<p>اختر من بين مجموعة الأدوات الأمنية المتكاملة التي صممناها لتحمي خصوصيتك وبياناتك</p>
+</div>
+
+<div class="tools-grid">
+<!-- Password Generator Tool -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-key"></i>
+</div>
+<h3>مولد كلمات المرور القوية</h3>
+<p>أنشئ كلمات مرور عشوائية وقوية لحماية حساباتك من الهجمات</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> توليد كلمات مرور عشوائية</li>
+<li><i class="fas fa-check"></i> تخصيص طول ونوع الأحرف</li>
+<li><i class="fas fa-check"></i> تحليل قوة كلمة المرور</li>
+</ul>
+<button class="tool-btn" data-tool="password-generator">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+
+<!-- Encryption Tool -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-lock"></i>
+</div>
+<h3>التشفير وفك التشفير</h3>
+<p>شفر وفك تشفير النصوص باستخدام خوارزميات تشفير متقدمة</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> دعم خوارزميات متعددة</li>
+<li><i class="fas fa-check"></i> تشفير وفك التشفير</li>
+<li><i class="fas fa-check"></i> حفظ المفاتيح آمنياً</li>
+</ul>
+<button class="tool-btn" data-tool="encryption">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+
+<!-- Password Checker -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-shield-check"></i>
+</div>
+<h3>فحص قوة كلمات المرور</h3>
+<p>تحقق من قوة كلمات مرورك واعرف مدى مقاومتها للهجمات</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> تحليل مفصل للقوة</li>
+<li><i class="fas fa-check"></i> تقدير وقت الاختراق</li>
+<li><i class="fas fa-check"></i> اقتراحات للتحسين</li>
+</ul>
+<button class="tool-btn" data-tool="password-checker">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+
+<!-- Port Scanner -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-satellite-dish"></i>
+</div>
+<h3>فحص المنافذ</h3>
+<p>اكتشف المنافذ المفتوحة والخدمات النشطة على أي مضيف</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> فحص نطاقات منافذ</li>
+<li><i class="fas fa-check"></i> اكتشاف الخدمات</li>
+<li><i class="fas fa-check"></i> تقرير أمني مفصل</li>
+</ul>
+<button class="tool-btn" data-tool="port-scanner">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+
+<!-- Attack Simulator -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-user-secret"></i>
+</div>
+<h3>محاكاة الهجمات</h3>
+<p>محاكاة هجمات كلمات المرور لفهم كيفية عملها والوقاية منها</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> هجوم القاموس</li>
+<li><i class="fas fa-check"></i> هجوم القوة الغاشمة</li>
+<li><i class="fas fa-check"></i> سجل المحاولات</li>
+</ul>
+<button class="tool-btn" data-tool="attack-simulator">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+
+<!-- Steganography -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-eye-slash"></i>
+</div>
+<h3>إخفاء البيانات</h3>
+<p>أخفِ النصوص داخل الصور باستخدام تقنية إخفاء البيانات المتقدمة</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> إخفاء النصوص في الصور</li>
+<li><i class="fas fa-check"></i> استخراج النصوص المخفية</li>
+<li><i class="fas fa-check"></i> حماية بكلمة مرور</li>
+</ul>
+<button class="tool-btn" data-tool="steganography">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+
+<!-- Firewall -->
+<div class="tool-card">
+<div class="tool-icon">
+<i class="fas fa-firewall"></i>
+</div>
+<h3>جدار الحماية</h3>
+<p>محاكاة جدار حماية متقدم للتحكم في حركة المرور الشبكية</p>
+<ul class="tool-features">
+<li><i class="fas fa-check"></i> قواعد مخصصة</li>
+<li><i class="fas fa-check"></i> سجل الحركة</li>
+<li><i class="fas fa-check"></i> إحصائيات مفصلة</li>
+</ul>
+<button class="tool-btn" data-tool="firewall">
+<span>فتح الأداة</span>
+<i class="fas fa-arrow-left"></i>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Password Generator Tool -->
+<section id="password-generator" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-key"></i> مولد كلمات المرور القوية</h2>
+<p>أنشئ كلمات مرور آمنة وعشوائية لحماية حساباتك من الهجمات</p>
+</div>
+
+<div class="tool-container">
+<div class="generator-controls">
+<div class="control-group">
+<label><i class="fas fa-ruler"></i> طول كلمة المرور</label>
+<div class="range-container">
+<input type="range" class="range-slider" id="passwordLength" min="8" max="32" value="16">
+<span class="range-value" id="lengthValue">16</span>
+</div>
+</div>
+
+<div class="control-group">
+<label><i class="fas fa-sliders-h"></i> خيارات الأحرف</label>
+<div class="checkbox-group">
+<label class="checkbox-item">
+<input type="checkbox" id="includeUpper" checked>
+<span class="checkbox-custom"></span>
+<span>أحرف كبيرة (A-Z)</span>
+</label>
+<label class="checkbox-item">
+<input type="checkbox" id="includeLower" checked>
+<span class="checkbox-custom"></span>
+<span>أحرف صغيرة (a-z)</span>
+</label>
+<label class="checkbox-item">
+<input type="checkbox" id="includeNumbers" checked>
+<span class="checkbox-custom"></span>
+<span>أرقام (0-9)</span>
+</label>
+<label class="checkbox-item">
+<input type="checkbox" id="includeSymbols" checked>
+<span class="checkbox-custom"></span>
+<span>رموز خاصة (!@#$%^&*)</span>
+</label>
+</div>
+</div>
+</div>
+
+<div class="password-output">
+<div class="password-display">
+<input type="text" id="generatedPassword" readonly>
+<div class="password-actions">
+<button class="password-action-btn" id="copyPassword" title="نسخ">
+<i class="fas fa-copy"></i>
+</button>
+<button class="password-action-btn" id="refreshPassword" title="تحديث">
+<i class="fas fa-redo"></i>
+</button>
+<button class="password-action-btn" id="generateMultiple" title="توليد عدة">
+<i class="fas fa-layer-group"></i>
+</button>
+</div>
+</div>
+
+<div class="strength-meter">
+<div class="strength-header">
+<span>قوة كلمة المرور:</span>
+<span id="strengthText">--</span>
+</div>
+<div class="strength-bar">
+<div class="strength-fill" id="strengthFill"></div>
+</div>
+</div>
+
+<div class="password-info">
+<div class="info-item">
+<i class="fas fa-bolt"></i>
+<div class="info-content">
+<h4>التعقيد</h4>
+<p id="complexityText">--</p>
+</div>
+</div>
+<div class="info-item">
+<i class="fas fa-clock"></i>
+<div class="info-content">
+<h4>وقت الاختراق</h4>
+<p id="crackTimeText">--</p>
+</div>
+</div>
+<div class="info-item">
+<i class="fas fa-check-circle"></i>
+<div class="info-content">
+<h4>المعايير</h4>
+<p id="criteriaText">--</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="encryption-actions">
+<button class="btn btn-primary" id="generatePassword">
+<i class="fas fa-magic"></i>
+<span>توليد كلمة مرور جديدة</span>
+</button>
+<button class="btn btn-secondary" id="savePassword">
+<i class="fas fa-save"></i>
+<span>حفظ كلمة المرور</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Encryption Tool -->
+<section id="encryption" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-lock"></i> أداة التشفير وفك التشفير</h2>
+<p>شفر وفك تشفير النصوص باستخدام خوارزميات تشفير متقدمة وآمنة</p>
+</div>
+
+<div class="tool-container">
+<div class="encryption-container">
+<div class="encryption-side">
+<h3>إعدادات التشفير</h3>
+
+<div class="algorithm-selector">
+<div class="algorithm-option selected" data-algo="caesar">
+<i class="fas fa-exchange-alt"></i>
+<p>تشفير قيصر</p>
+</div>
+<div class="algorithm-option" data-algo="base64">
+<i class="fas fa-code"></i>
+<p>Base64</p>
+</div>
+<div class="algorithm-option" data-algo="reverse">
+<i class="fas fa-retweet"></i>
+<p>عكس النص</p>
+</div>
+<div class="algorithm-option" data-algo="xor">
+<i class="fas fa-random"></i>
+<p>XOR</p>
+</div>
+</div>
+
+<div class="input-group">
+<label for="encryptionKey">مفتاح التشفير</label>
+<input type="text" id="encryptionKey" placeholder="أدخل المفتاح (اختياري)">
+</div>
+
+<div class="text-area-container">
+<textarea class="text-area" id="inputText" placeholder="أدخل النص الذي تريد تشفيره أو فك تشفيره..."></textarea>
+<div class="text-stats">
+<span>الأحرف: <span id="inputCharCount">0</span></span>
+</div>
+</div>
+
+<div class="encryption-actions">
+<button class="btn btn-primary" id="encryptBtn">
+<i class="fas fa-lock"></i>
+<span>تشفير</span>
+</button>
+<button class="btn btn-secondary" id="decryptBtn">
+<i class="fas fa-unlock"></i>
+<span>فك التشفير</span>
+</button>
+</div>
+</div>
+
+<div class="encryption-side">
+<h3>النتيجة</h3>
+
+<div class="text-area-container">
+<textarea class="text-area" id="outputText" readonly placeholder="ستظهر النتيجة هنا..."></textarea>
+<div class="text-stats">
+<span>الأحرف: <span id="outputCharCount">0</span></span>
+</div>
+</div>
+
+<div class="encryption-info">
+<div class="info-box">
+<i class="fas fa-key"></i>
+<h4>الخوارزمية</h4>
+<p id="algoName">تشفير قيصر</p>
+</div>
+<div class="info-box">
+<i class="fas fa-shield-alt"></i>
+<h4>مستوى الأمان</h4>
+<p id="securityLevel">متوسط</p>
+</div>
+</div>
+
+<div class="encryption-actions">
+<button class="btn btn-secondary" id="copyResult">
+<i class="fas fa-copy"></i>
+<span>نسخ النتيجة</span>
+</button>
+<button class="btn btn-secondary" id="clearAll">
+<i class="fas fa-trash"></i>
+<span>مسح الكل</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Password Checker -->
+<section id="password-checker" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-shield-check"></i> فحص قوة كلمات المرور</h2>
+<p>تحقق من قوة كلمات مرورك واعرف مدى مقاومتها للهجمات المختلفة</p>
+</div>
+
+<div class="tool-container">
+<div class="checker-container">
+<div class="checker-input">
+<div class="password-input-group">
+<input type="password" id="passwordToCheck" placeholder="أدخل كلمة المرور للفحص">
+<button class="btn btn-primary" id="checkPassword">
+<i class="fas fa-search"></i>
+<span>فحص كلمة المرور</span>
+</button>
+</div>
+<p class="text-center">أو جرب هذه الأمثلة:
+<span class="password-example" data-pass="123456">123456</span> |
+<span class="password-example" data-pass="password">password</span> |
+<span class="password-example" data-pass="MySecure@Pass123!">كلمة قوية</span>
+</p>
+</div>
+
+<div class="checker-results">
+<div class="score-display">
+<div class="score-circle">
+<svg>
+<circle class="score-circle-bg" cx="100" cy="100" r="90"></circle>
+<circle class="score-circle-fill" cx="100" cy="100" r="90" style="stroke-dashoffset: 452;"></circle>
+</svg>
+<div class="score-text">
+<span class="score-value" id="passwordScore">0</span>
+<span class="score-label">من 100</span>
+</div>
+</div>
+<h3 id="passwordRating">--</h3>
+<p id="passwordDescription" class="text-center">--</p>
+</div>
+
+<div class="analysis-grid">
+<div class="analysis-item">
+<i class="fas fa-ruler"></i>
+<h4>الطول</h4>
+<p id="lengthAnalysis">--</p>
+</div>
+<div class="analysis-item">
+<i class="fas fa-layer-group"></i>
+<h4>التنوع</h4>
+<p id="diversityAnalysis">--</p>
+</div>
+<div class="analysis-item">
+<i class="fas fa-shield-alt"></i>
+<h4>الأمان</h4>
+<p id="securityAnalysis">--</p>
+</div>
+<div class="analysis-item">
+<i class="fas fa-lightbulb"></i>
+<h4>اقتراحات</h4>
+<p id="suggestions">--</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Port Scanner -->
+<section id="port-scanner" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-satellite-dish"></i> فاحص المنافذ</h2>
+<p>اكتشف المنافذ المفتوحة والخدمات النشطة على أي مضيف</p>
+</div>
+
+<div class="tool-container">
+<div class="scanner-container">
+<div class="scanner-controls">
+<div class="control-row">
+<div class="input-group">
+<label for="hostAddress">عنوان المضيف</label>
+<input type="text" id="hostAddress" value="localhost" placeholder="localhost أو 127.0.0.1">
+</div>
+
+<div class="input-group">
+<label for="portRange">نطاق المنافذ</label>
+<div class="flex" style="gap: 10px;">
+<input type="number" id="startPort" value="1" min="1" max="65535">
+<span>إلى</span>
+<input type="number" id="endPort" value="100" min="1" max="65535">
+</div>
+</div>
+</div>
+
+<div class="scanner-progress">
+<div class="progress-bar">
+<div class="progress-fill" id="scanProgressBar"></div>
+</div>
+<div class="progress-info">
+<span>جاري الفحص...</span>
+<span id="progressPercent">0%</span>
+</div>
+</div>
+
+<div class="encryption-actions">
+<button class="btn btn-primary" id="startScan">
+<i class="fas fa-play"></i>
+<span>بدء الفحص</span>
+</button>
+<button class="btn btn-secondary" id="stopScan" disabled>
+<i class="fas fa-stop"></i>
+<span>إيقاف</span>
+</button>
+<button class="btn btn-secondary" id="quickScan">
+<i class="fas fa-bolt"></i>
+<span>فحص سريع</span>
+</button>
+</div>
+</div>
+
+<div class="ports-grid" id="portsGrid">
+<!-- Ports will be added here -->
+</div>
+
+<div class="scan-results mt-4">
+<div class="info-box">
+<i class="fas fa-chart-bar"></i>
+<h4>إحصائيات الفحص</h4>
+<p id="scanStats">0 منافذ مفتوحة من 0 منفذ مفحوص</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Attack Simulator -->
+<section id="attack-simulator" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-user-secret"></i> محاكاة هجمات كلمات المرور</h2>
+<p>محاكاة تعليمية لهجمات كلمات المرور لفهم كيفية عملها والوقاية منها</p>
+</div>
+
+<div class="tool-container">
+<div class="attack-simulator">
+<div class="attack-controls">
+<div class="attack-type-selector">
+<div class="attack-type selected" data-type="dictionary">
+<i class="fas fa-book"></i>
+<h4>هجوم القاموس</h4>
+<p>تجربة كلمات شائعة من القاموس</p>
+</div>
+<div class="attack-type" data-type="bruteforce">
+<i class="fas fa-hammer"></i>
+<h4>القوة الغاشمة</h4>
+<p>تجربة جميع التركيبات الممكنة</p>
+</div>
+<div class="attack-type" data-type="common">
+<i class="fas fa-list"></i>
+<h4>كلمات شائعة</h4>
+<p>تجربة كلمات المرور الأكثر استخداماً</p>
+</div>
+</div>
+
+<div class="input-group">
+<label for="targetPassword">كلمة المرور المستهدفة</label>
+<input type="text" id="targetPassword" value="123456" placeholder="أدخل كلمة المرور لمحاكاة الهجوم عليها">
+</div>
+
+<div class="encryption-actions">
+<button class="btn btn-primary" id="startAttack">
+<i class="fas fa-play"></i>
+<span>بدء المحاكاة</span>
+</button>
+<button class="btn btn-secondary" id="stopAttack" disabled>
+<i class="fas fa-stop"></i>
+<span>إيقاف</span>
+</button>
+<button class="btn btn-secondary" id="resetAttack">
+<i class="fas fa-redo"></i>
+<span>إعادة تعيين</span>
+</button>
+</div>
+</div>
+
+<div class="attack-log" id="attackLog">
+<!-- Log entries will be added here -->
+<div class="log-entry">
+<span class="log-time">[00:00:00]</span>
+<span class="log-message">جهز المحاكاة. اضغط "بدء المحاكاة" لبدء الهجوم.</span>
+</div>
+</div>
+
+<div class="attack-stats">
+<div class="stat-card">
+<i class="fas fa-bullseye"></i>
+<span class="stat-value" id="attemptsCount">0</span>
+<span class="stat-label">المحاولات</span>
+</div>
+<div class="stat-card">
+<i class="fas fa-clock"></i>
+<span class="stat-value" id="elapsedTime">0s</span>
+<span class="stat-label">الوقت المنقضي</span>
+</div>
+<div class="stat-card">
+<i class="fas fa-tachometer-alt"></i>
+<span class="stat-value" id="attemptsRate">0/s</span>
+<span class="stat-label">المعدل</span>
+</div>
+<div class="stat-card">
+<i class="fas fa-flag-checkered"></i>
+<span class="stat-value" id="attackStatus">جاهز</span>
+<span class="stat-label">الحالة</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Steganography -->
+<section id="steganography" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-eye-slash"></i> إخفاء البيانات في الصور</h2>
+<p>أخفِ واستخرج النصوص من الصور باستخدام تقنية إخفاء البيانات المتقدمة</p>
+</div>
+
+<div class="tool-container">
+<div class="steg-container">
+<div class="encryption-side">
+<h3>رفع الصورة</h3>
+<div class="upload-area" id="uploadArea">
+<i class="fas fa-cloud-upload-alt"></i>
+<p>اسحب وأفلت صورة هنا أو انقر للاختيار</p>
+<input type="file" id="imageUpload" accept="image/*" hidden>
+</div>
+
+<div class="image-preview" id="imagePreview">
+<i class="fas fa-image"></i>
+<img id="previewImage" src="" alt="معاينة الصورة">
+</div>
+
+<div class="input-group mt-3">
+<label for="secretText">النص السري</label>
+<textarea class="text-area" id="secretText" placeholder="أدخل النص الذي تريد إخفاءه في الصورة..."></textarea>
+</div>
+</div>
+
+<div class="encryption-side">
+<h3>الإعدادات والنتائج</h3>
+
+<div class="input-group">
+<label for="stegAction">الوظيفة</label>
+<select id="stegAction" class="text-area">
+<option value="hide">إخفاء نص في صورة</option>
+<option value="extract">استخراج نص من صورة</option>
+</select>
+</div>
+
+<div class="steg-info">
+<div class="info-box">
+<i class="fas fa-ruler"></i>
+<h4>سعة الإخفاء</h4>
+<p id="hidingCapacity">--</p>
+</div>
+<div class="info-box">
+<i class="fas fa-shield-alt"></i>
+<h4>مستوى الأمان</h4>
+<p id="stegSecurity">--</p>
+</div>
+</div>
+
+<div class="text-area-container mt-3">
+<textarea class="text-area" id="stegOutput" readonly placeholder="ستظهر النتيجة هنا..."></textarea>
+</div>
+
+<div class="encryption-actions mt-3">
+<button class="btn btn-primary" id="processSteg">
+<i class="fas fa-cogs"></i>
+<span>معالجة</span>
+</button>
+<button class="btn btn-secondary" id="downloadResult" disabled>
+<i class="fas fa-download"></i>
+<span>تنزيل النتيجة</span>
+</button>
+<button class="btn btn-secondary" id="clearSteg">
+<i class="fas fa-trash"></i>
+<span>مسح الكل</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Firewall -->
+<section id="firewall" class="section tool-section">
+<div class="container">
+<div class="tool-header">
+<h2><i class="fas fa-firewall"></i> جدار الحماية المتقدم</h2>
+<p>محاكاة جدار حماية متقدم للتحكم في حركة المرور الشبكية</p>
+</div>
+
+<div class="tool-container">
+<div class="firewall-container">
+<div class="firewall-status">
+<div class="status-header">
+<div class="status-indicator" id="firewallStatus"></div>
+<div>
+<h3>حالة جدار الحماية</h3>
+<p id="firewallStatusText">نشط وجاهز للعمل</p>
+</div>
+</div>
+
+<div class="input-group">
+<label for="firewallToggle">تفعيل/تعطيل جدار الحماية</label>
+<div class="flex" style="gap: 15px;">
+<button class="btn btn-primary" id="enableFirewall">
+<i class="fas fa-power-off"></i>
+<span>تفعيل</span>
+</button>
+<button class="btn btn-secondary" id="disableFirewall">
+<i class="fas fa-ban"></i>
+<span>تعطيل</span>
+</button>
+</div>
+</div>
+</div>
+
+<div class="rules-container">
+<h3>قواعد جدار الحماية</h3>
+
+<div class="control-row">
+<div class="input-group">
+<label for="ruleIp">عنوان IP</label>
+<input type="text" id="ruleIp" placeholder="192.168.1.1">
+</div>
+<div class="input-group">
+<label for="rulePort">المنفذ</label>
+<input type="text" id="rulePort" placeholder="80 أو 1-100">
+</div>
+<div class="input-group">
+<label for="ruleAction">الإجراء</label>
+<select id="ruleAction" class="text-area">
+<option value="allow">السماح</option>
+<option value="deny">حظر</option>
+</select>
+</div>
+</div>
+
+<div class="encryption-actions">
+<button class="btn btn-primary" id="addRule">
+<i class="fas fa-plus"></i>
+<span>إضافة قاعدة</span>
+</button>
+<button class="btn btn-secondary" id="clearRules">
+<i class="fas fa-trash"></i>
+<span>مسح جميع القواعد</span>
+</button>
+</div>
+
+<table class="rules-table">
+<thead>
+<tr>
+<th>عنوان IP</th>
+<th>المنفذ</th>
+<th>الإجراء</th>
+<th>خيارات</th>
+</tr>
+</thead>
+<tbody id="rulesTableBody">
+<tr>
+<td>192.168.1.0/24</td>
+<td>جميع</td>
+<td><span class="rule-type allow">السماح</span></td>
+<td>
+<button class="password-action-btn" onclick="deleteRule(this)">
+<i class="fas fa-trash"></i>
+</button>
+</td>
+</tr>
+<tr>
+<td>10.0.0.5</td>
+<td>22</td>
+<td><span class="rule-type deny">حظر</span></td>
+<td>
+<button class="password-action-btn" onclick="deleteRule(this)">
+<i class="fas fa-trash"></i>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="firewall-log">
+<h3>سجل الحركة</h3>
+<div id="trafficLog">
+<div class="log-item allowed">
+<i class="fas fa-check-circle"></i>
+<div class="log-content">
+<p>سمح بالاتصال من 192.168.1.10 على المنفذ 80</p>
+<span class="log-time">منذ ثانيتين</span>
+</div>
+</div>
+<div class="log-item blocked">
+<i class="fas fa-ban"></i>
+<div class="log-content">
+<p>حظر الاتصال من 10.0.0.5 على المنفذ 22</p>
+<span class="log-time">منذ 5 دقائق</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+<div class="container">
+<div class="footer-content">
+<div class="footer-column">
+<h3>CyberArmor Suite</h3>
+<p>النظام الأمني المتكامل لحماية البيانات والخصوصية. جميع الأدوات تعمل محلياً على جهازك دون الحاجة لاتصال بالإنترنت.</p>
+</div>
+
+<div class="footer-column">
+<h3>الأدوات الرئيسية</h3>
+<ul class="footer-links">
+<li><a href="#password-generator"><i class="fas fa-arrow-left"></i> مولد كلمات المرور</a></li>
+<li><a href="#encryption"><i class="fas fa-arrow-left"></i> التشفير وفك التشفير</a></li>
+<li><a href="#password-checker"><i class="fas fa-arrow-left"></i> فحص قوة كلمات المرور</a></li>
+<li><a href="#port-scanner"><i class="fas fa-arrow-left"></i> فحص المنافذ</a></li>
+</ul>
+</div>
+
+<div class="footer-column">
+<h3>أدوات متقدمة</h3>
+<ul class="footer-links">
+<li><a href="#attack-simulator"><i class="fas fa-arrow-left"></i> محاكاة الهجمات</a></li>
+<li><a href="#steganography"><i class="fas fa-arrow-left"></i> إخفاء البيانات</a></li>
+<li><a href="#firewall"><i class="fas fa-arrow-left"></i> جدار الحماية</a></li>
+</ul>
+</div>
+
+<div class="footer-column">
+<h3>معلومات الاتصال</h3>
+<ul class="footer-links">
+<li><a href="#"><i class="fas fa-info-circle"></i> عن المشروع</a></li>
+<li><a href="#"><i class="fas fa-shield-alt"></i> سياسة الخصوصية</a></li>
+<li><a href="#"><i class="fas fa-file-alt"></i> شروط الاستخدام</a></li>
+</ul>
+</div>
+</div>
+
+<div class="footer-bottom">
+<p>© 2024 CyberArmor Suite. جميع الحقوق محفوظة. | مشروع تعليمي للأمن السيبراني</p>
+<p class="mt-2">جميع الأدوات تعمل محلياً على جهازك ولا يتم إرسال أي بيانات إلى خوادم خارجية.</p>
+</div>
+</div>
+</footer>
+
+<script>
+// ===== النظام الرئيسي =====
+document.addEventListener('DOMContentLoaded', function() {
+// تهيئة النظام
+initSystem();
+
+// تهيئة جميع الأدوات
+initPasswordGenerator();
+initEncryptionTool();
+initPasswordChecker();
+initPortScanner();
+initAttackSimulator();
+initSteganography();
+initFirewall();
+});
+
+// ===== تهيئة النظام =====
+function initSystem() {
+// محاكاة شاشة التحميل
+simulatePreloader();
+
+// تحميل الإعدادات
+loadSettings();
+
+// تهيئة التنقل
+initNavigation();
+
+// تهيئة تبديل السمة
+initThemeToggle();
+
+// تهيئة الأحداث العامة
+initGlobalEvents();
+}
+
+// ===== شاشة التحميل =====
+function simulatePreloader() {
+const preloader = document.getElementById('preloader');
+const progressBar = document.getElementById('preloaderProgress');
+
+let progress = 0;
+const interval = setInterval(() => {
+progress += Math.random() * 20;
+if (progress >= 100) {
+progress = 100;
+clearInterval(interval);
+
+// إخفاء شاشة التحميل
+setTimeout(() => {
+preloader.style.opacity = '0';
+setTimeout(() => {
+preloader.style.display = 'none';
+}, 500);
+}, 500);
+}
+progressBar.style.width = progress + '%';
+}, 100);
+}
+
+// ===== تحميل الإعدادات =====
+function loadSettings() {
+// تحميل السمة
+const savedTheme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+updateThemeIcon(savedTheme);
+
+// تحديث زر السمة
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+themeToggle.onclick = toggleTheme;
+}
+}
+
+// ===== إدارة السمة =====
+function toggleTheme() {
+const currentTheme = document.documentElement.getAttribute('data-theme');
+const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+document.documentElement.setAttribute('data-theme', newTheme);
+localStorage.setItem('theme', newTheme);
+updateThemeIcon(newTheme);
+
+// تأثير بسيط
+document.body.style.transition = 'none';
+setTimeout(() => {
+document.body.style.transition = 'background 0.3s ease, color 0.3s ease';
+}, 10);
+}
+
+function updateThemeIcon(theme) {
+const icon = document.querySelector('#themeToggle i');
+if (icon) {
+icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+}
+}
+
+// ===== إدارة التنقل =====
+function initNavigation() {
+// روابط التنقل
+const navLinks = document.querySelectorAll('.nav-link');
+const toolBtns = document.querySelectorAll('.tool-btn');
+const sections = document.querySelectorAll('.tool-section');
+
+// دالة لتبديل الأقسام
+function switchSection(sectionId) {
+// تحديد الروابط النشطة
+navLinks.forEach(link => {
+link.classList.remove('active');
+if (link.getAttribute('href') === `#${sectionId}`) {
+link.classList.add('active');
+}
+});
+
+// إخفاء جميع الأقسام
+sections.forEach(section => {
+section.classList.remove('active');
+});
+
+// إظهار القسم المحدد
+const targetSection = document.getElementById(sectionId);
+if (targetSection) {
+targetSection.classList.add('active');
+
+// التمرير للنصف العلوي من القسم
+setTimeout(() => {
+targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}, 100);
+}
+}
+
+// أحداث الروابط
+navLinks.forEach(link => {
+link.addEventListener('click', function(e) {
+e.preventDefault();
+const sectionId = this.getAttribute('href').substring(1);
+switchSection(sectionId);
+});
+});
+
+// أحداث أزرار الأدوات
+toolBtns.forEach(btn => {
+btn.addEventListener('click', function() {
+const toolId = this.getAttribute('data-tool');
+switchSection(toolId);
+});
+});
+
+// التنقل للرئيسية
+const logo = document.querySelector('.logo');
+if (logo) {
+logo.addEventListener('click', function(e) {
+e.preventDefault();
+document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+navLinks.forEach(link => link.classList.remove('active'));
+});
+}
+}
+
+// ===== الأحداث العامة =====
+function initGlobalEvents() {
+// إضافة تأثيرات للعناصر
+addHoverEffects();
+
+// إدارة أحجام النصوص
+manageTextSizes();
+
+// إضافة تأثيرات النقر
+addClickEffects();
+}
+
+// ===== مولد كلمات المرور =====
+function initPasswordGenerator() {
+const lengthSlider = document.getElementById('passwordLength');
+const lengthValue = document.getElementById('lengthValue');
+const generatedPassword = document.getElementById('generatedPassword');
+const copyBtn = document.getElementById('copyPassword');
+const refreshBtn = document.getElementById('refreshPassword');
+const generateBtn = document.getElementById('generatePassword');
+const strengthFill = document.getElementById('strengthFill');
+const strengthText = document.getElementById('strengthText');
+
+// تحديث قيمة الطول
+if (lengthSlider && lengthValue) {
+lengthSlider.addEventListener('input', function() {
+lengthValue.textContent = this.value;
+});
+}
+
+// نسخ كلمة المرور
+if (copyBtn) {
+copyBtn.addEventListener('click', function() {
+if (generatedPassword.value) {
+navigator.clipboard.writeText(generatedPassword.value).then(() => {
+showNotification('تم نسخ كلمة المرور', 'success');
+});
+}
+});
+}
+
+// تحديث كلمة المرور
+if (refreshBtn) {
+refreshBtn.addEventListener('click', generateNewPassword);
+}
+
+if (generateBtn) {
+generateBtn.addEventListener('click', generateNewPassword);
+}
+
+// توليد كلمة مرور أولية
+setTimeout(generateNewPassword, 500);
+}
+
+function generateNewPassword() {
+const length = parseInt(document.getElementById('passwordLength').value) || 16;
+const includeUpper = document.getElementById('includeUpper').checked;
+const includeLower = document.getElementById('includeLower').checked;
+const includeNumbers = document.getElementById('includeNumbers').checked;
+const includeSymbols = document.getElementById('includeSymbols').checked;
+
+let charset = '';
+if (includeUpper) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+if (includeLower) charset += 'abcdefghijklmnopqrstuvwxyz';
+if (includeNumbers) charset += '0123456789';
+if (includeSymbols) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+
+if (!charset) {
+showNotification('يرجى تحديد نوع واحد على الأقل من الأحرف', 'error');
+return;
+}
+
+let password = '';
+for (let i = 0; i < length; i++) {
+const randomIndex = Math.floor(Math.random() * charset.length);
+password += charset[randomIndex];
+}
+
+const generatedPassword = document.getElementById('generatedPassword');
+if (generatedPassword) {
+generatedPassword.value = password;
+updatePasswordStrength(password);
+}
+}
+
+function updatePasswordStrength(password) {
+let score = 0;
+const length = password.length;
+
+// حساب النقاط
+if (length >= 8) score += 1;
+if (length >= 12) score += 2;
+if (length >= 16) score += 3;
+
+if (/[A-Z]/.test(password)) score += 1;
+if (/[a-z]/.test(password)) score += 1;
+if (/\d/.test(password)) score += 1;
+if (/[^A-Za-z0-9]/.test(password)) score += 2;
+
+// تحديث العرض
+const percentage = Math.min((score / 10) * 100, 100);
+const strengthFill = document.getElementById('strengthFill');
+const strengthText = document.getElementById('strengthText');
+const complexityText = document.getElementById('complexityText');
+const crackTimeText = document.getElementById('crackTimeText');
+const criteriaText = document.getElementById('criteriaText');
+
+if (strengthFill) {
+strengthFill.style.width = `${percentage}%`;
+strengthFill.className = 'strength-fill';
+
+let strengthLabel = 'ضعيفة';
+let strengthClass = 'weak';
+
+if (percentage >= 80) {
+strengthLabel = 'ممتازة';
+strengthClass = 'excellent';
+} else if (percentage >= 60) {
+strengthLabel = 'قوية';
+strengthClass = 'strong';
+} else if (percentage >= 40) {
+strengthLabel = 'جيدة';
+strengthClass = 'good';
+}
+
+strengthFill.classList.add(strengthClass);
+if (strengthText) strengthText.textContent = strengthLabel;
+
+// تحديث المعلومات الأخرى
+if (complexityText) complexityText.textContent = getComplexityText(strengthClass);
+if (crackTimeText) crackTimeText.textContent = estimateCrackTime(password);
+if (criteriaText) criteriaText.textContent = `${Math.floor(percentage / 10)}/10`;
+}
+}
+
+function getComplexityText(strengthClass) {
+const texts = {
+'weak': 'منخفضة',
+'good': 'متوسطة',
+'strong': 'عالية',
+'excellent': 'عسكرية'
+};
+return texts[strengthClass] || 'منخفضة';
+}
+
+function estimateCrackTime(password) {
+const entropy = calculateEntropy(password);
+const guessesPerSecond = 1e9;
+const seconds = Math.pow(2, entropy) / guessesPerSecond;
+
+if (seconds < 1) return 'ثواني';
+if (seconds < 60) return `${Math.floor(seconds)} ثانية`;
+if (seconds < 3600) return `${Math.floor(seconds / 60)} دقيقة`;
+if (seconds < 86400) return `${Math.floor(seconds / 3600)} ساعة`;
+if (seconds < 2592000) return `${Math.floor(seconds / 86400)} يوم`;
+if (seconds < 31536000) return `${Math.floor(seconds / 2592000)} شهر`;
+if (seconds < 3153600000) return `${Math.floor(seconds / 31536000)} سنة`;
+return `${Math.floor(seconds / 31536000000)} قرن`;
+}
+
+function calculateEntropy(password) {
+const charsetSize = getCharsetSize(password);
+return Math.log2(Math.pow(charsetSize, password.length));
+}
+
+function getCharsetSize(password) {
+let size = 0;
+if (/[a-z]/.test(password)) size += 26;
+if (/[A-Z]/.test(password)) size += 26;
+if (/\d/.test(password)) size += 10;
+if (/[^A-Za-z0-9]/.test(password)) size += 32;
+return size || 1;
+}
+
+// ===== أداة التشفير =====
+function initEncryptionTool() {
+// اختيار الخوارزمية
+const algorithmOptions = document.querySelectorAll('.algorithm-option');
+algorithmOptions.forEach(option => {
+option.addEventListener('click', function() {
+algorithmOptions.forEach(opt => opt.classList.remove('selected'));
+this.classList.add('selected');
+
+const algo = this.dataset.algo;
+updateAlgorithmInfo(algo);
+});
+});
+
+// تحديث عداد الأحرف
+const inputText = document.getElementById('inputText');
+const outputText = document.getElementById('outputText');
+
+if (inputText) {
+inputText.addEventListener('input', function() {
+document.getElementById('inputCharCount').textContent = this.value.length;
+});
+}
+
+if (outputText) {
+outputText.addEventListener('input', function() {
+document.getElementById('outputCharCount').textContent = this.value.length;
+});
+}
+
+// أزرار الإجراءات
+const encryptBtn = document.getElementById('encryptBtn');
+const decryptBtn = document.getElementById('decryptBtn');
+const copyResultBtn = document.getElementById('copyResult');
+const clearAllBtn = document.getElementById('clearAll');
+
+if (encryptBtn) encryptBtn.addEventListener('click', performEncryption);
+if (decryptBtn) decryptBtn.addEventListener('click', performDecryption);
+if (copyResultBtn) copyResultBtn.addEventListener('click', copyEncryptionResult);
+if (clearAllBtn) clearAllBtn.addEventListener('click', clearEncryptionFields);
+}
+
+function updateAlgorithmInfo(algo) {
+const algoName = document.getElementById('algoName');
+const securityLevel = document.getElementById('securityLevel');
+
+const algorithms = {
+'caesar': { name: 'تشفير قيصر', security: 'متوسط' },
+'base64': { name: 'Base64', security: 'منخفض' },
+'reverse': { name: 'عكس النص', security: 'منخفض' },
+'xor': { name: 'XOR', security: 'متوسط' }
+};
+
+const info = algorithms[algo] || algorithms.caesar;
+if (algoName) algoName.textContent = info.name;
+if (securityLevel) securityLevel.textContent = info.security;
+}
+
+function performEncryption() {
+const inputText = document.getElementById('inputText').value;
+if (!inputText.trim()) {
+showNotification('يرجى إدخال نص للتشفير', 'error');
+return;
+}
+
+const algorithm = document.querySelector('.algorithm-option.selected').dataset.algo;
+const key = document.getElementById('encryptionKey').value;
+
+let result = '';
+switch(algorithm) {
+case 'caesar':
+result = caesarCipher(inputText, key ? parseInt(key) : 3, true);
+break;
+case 'base64':
+result = btoa(unescape(encodeURIComponent(inputText)));
+break;
+case 'reverse':
+result = inputText.split('').reverse().join('');
+break;
+case 'xor':
+result = xorCipher(inputText, key || 'secret');
+break;
+}
+
+document.getElementById('outputText').value = result;
+document.getElementById('outputCharCount').textContent = result.length;
+showNotification('تم التشفير بنجاح', 'success');
+}
+
+function performDecryption() {
+const inputText = document.getElementById('inputText').value;
+if (!inputText.trim()) {
+showNotification('يرجى إدخال نص لفك التشفير', 'error');
+return;
+}
+
+const algorithm = document.querySelector('.algorithm-option.selected').dataset.algo;
+const key = document.getElementById('encryptionKey').value;
+
+let result = '';
+try {
+switch(algorithm) {
+case 'caesar':
+result = caesarCipher(inputText, key ? parseInt(key) : 3, false);
+break;
+case 'base64':
+result = decodeURIComponent(escape(atob(inputText)));
+break;
+case 'reverse':
+result = inputText.split('').reverse().join('');
+break;
+case 'xor':
+result = xorCipher(inputText, key || 'secret');
+break;
+}
+} catch (error) {
+showNotification('خطأ في فك التشفير. تأكد من صحة النص والمفتاح', 'error');
+return;
+}
+
+document.getElementById('outputText').value = result;
+document.getElementById('outputCharCount').textContent = result.length;
+showNotification('تم فك التشفير بنجاح', 'success');
+}
+
+function caesarCipher(text, shift, encrypt = true) {
+shift = shift % 26;
+if (!encrypt) shift = (26 - shift) % 26;
+
+return text.split('').map(char => {
+if (/[a-z]/.test(char)) {
+const code = char.charCodeAt(0) - 97;
+return String.fromCharCode(((code + shift) % 26) + 97);
+}
+if (/[A-Z]/.test(char)) {
+const code = char.charCodeAt(0) - 65;
+return String.fromCharCode(((code + shift) % 26) + 65);
+}
+return char;
+}).join('');
+}
+
+function xorCipher(text, key) {
+let result = '';
+for (let i = 0; i < text.length; i++) {
+const charCode = text.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+result += String.fromCharCode(charCode);
+}
+return btoa(result);
+}
+
+function copyEncryptionResult() {
+const outputText = document.getElementById('outputText');
+if (outputText.value) {
+navigator.clipboard.writeText(outputText.value).then(() => {
+showNotification('تم نسخ النتيجة', 'success');
+});
+}
+}
+
+function clearEncryptionFields() {
+document.getElementById('inputText').value = '';
+document.getElementById('outputText').value = '';
+document.getElementById('encryptionKey').value = '';
+document.getElementById('inputCharCount').textContent = '0';
+document.getElementById('outputCharCount').textContent = '0';
+}
+
+// ===== فحص كلمات المرور =====
+function initPasswordChecker() {
+const checkBtn = document.getElementById('checkPassword');
+const passwordInput = document.getElementById('passwordToCheck');
+const passwordExamples = document.querySelectorAll('.password-example');
+
+if (checkBtn) {
+checkBtn.addEventListener('click', function() {
+const password = passwordInput.value;
+if (!password) {
+showNotification('يرجى إدخال كلمة مرور للفحص', 'error');
+return;
+}
+checkPasswordStrength(password);
+});
+}
+
+// أمثلة كلمات المرور
+passwordExamples.forEach(example => {
+example.addEventListener('click', function() {
+const password = this.dataset.pass;
+passwordInput.value = password;
+checkPasswordStrength(password);
+});
+});
+
+// فحص عند الضغط على Enter
+if (passwordInput) {
+passwordInput.addEventListener('keypress', function(e) {
+if (e.key === 'Enter') {
+checkPasswordStrength(this.value);
+}
+});
+}
+}
+
+function checkPasswordStrength(password) {
+const analysis = analyzePassword(password);
+
+// تحديث النتيجة
+const score = analysis.score;
+document.getElementById('passwordScore').textContent = score;
+
+// تحديث دائرة النتيجة
+const circle = document.querySelector('.score-circle-fill');
+const offset = 565 - (565 * score / 100);
+circle.style.strokeDashoffset = offset;
+
+// تحديث التقييم
+const rating = getPasswordRating(score);
+document.getElementById('passwordRating').textContent = rating.title;
+document.getElementById('passwordDescription').textContent = rating.description;
+
+// تحديث التحليل
+document.getElementById('lengthAnalysis').textContent = analysis.lengthAnalysis;
+document.getElementById('diversityAnalysis').textContent = analysis.diversityAnalysis;
+document.getElementById('securityAnalysis').textContent = analysis.securityAnalysis;
+document.getElementById('suggestions').textContent = analysis.suggestions;
+
+showNotification('اكتمل تحليل كلمة المرور', 'success');
+}
+
+function analyzePassword(password) {
+let score = 0;
+const length = password.length;
+const analysis = {
+hasUpper: /[A-Z]/.test(password),
+hasLower: /[a-z]/.test(password),
+hasNumber: /\d/.test(password),
+hasSymbol: /[^A-Za-z0-9]/.test(password),
+isCommon: isCommonPassword(password)
+};
+
+// حساب النقاط
+if (length >= 8) score += 10;
+if (length >= 12) score += 15;
+if (length >= 16) score += 20;
+
+if (analysis.hasUpper) score += 15;
+if (analysis.hasLower) score += 15;
+if (analysis.hasNumber) score += 15;
+if (analysis.hasSymbol) score += 15;
+
+if (analysis.isCommon) score = Math.max(0, score - 50);
+
+score = Math.min(100, Math.max(0, score));
+
+return {
+score: Math.round(score),
+lengthAnalysis: getLengthAnalysis(length),
+diversityAnalysis: getDiversityAnalysis(analysis),
+securityAnalysis: getSecurityAnalysis(score),
+suggestions: getSuggestions(analysis, length)
+};
+}
+
+function isCommonPassword(password) {
+const commonPasswords = [
+'123456', 'password', '12345678', 'qwerty', '123456789',
+'12345', '1234', '111111', '1234567', 'dragon'
+];
+return commonPasswords.includes(password.toLowerCase());
+}
+
+function getLengthAnalysis(length) {
+if (length < 8) return 'قصيرة جداً (غير آمنة)';
+if (length < 12) return 'مقبولة (يمكن تحسينها)';
+if (length < 16) return 'جيدة (آمنة)';
+return 'ممتازة (آمنة جداً)';
+}
+
+function getDiversityAnalysis(analysis) {
+const types = [];
+if (analysis.hasUpper) types.push('كبيرة');
+if (analysis.hasLower) types.push('صغيرة');
+if (analysis.hasNumber) types.push('أرقام');
+if (analysis.hasSymbol) types.push('رموز');
+
+if (types.length === 4) return 'تنوع ممتاز';
+if (types.length >= 3) return 'تنوع جيد';
+if (types.length >= 2) return 'تنوع مقبول';
+return 'تنوع ضعيف';
+}
+
+function getSecurityAnalysis(score) {
+if (score >= 80) return 'عالي جداً';
+if (score >= 60) return 'عالي';
+if (score >= 40) return 'متوسط';
+if (score >= 20) return 'منخفض';
+return 'ضعيف جداً';
+}
+
+function getSuggestions(analysis, length) {
+const suggestions = [];
+
+if (length < 12) suggestions.push('أضف المزيد من الأحرف');
+if (!analysis.hasUpper) suggestions.push('أضف أحرفاً كبيرة');
+if (!analysis.hasSymbol) suggestions.push('أضف رموزاً خاصة');
+if (analysis.isCommon) suggestions.push('تجنب كلمات المرور الشائعة');
+
+return suggestions.length > 0 ? suggestions.join('، ') : 'كلمة مرور ممتازة!';
+}
+
+function getPasswordRating(score) {
+if (score >= 90) return {
+title: 'ممتازة',
+description: 'كلمة مرور قوية جداً ومقاومة للهجمات'
+};
+if (score >= 75) return {
+title: 'قوية',
+description: 'كلمة مرور آمنة ومناسبة لمعظم الاستخدامات'
+};
+if (score >= 60) return {
+title: 'جيدة',
+description: 'كلمة مرور مقبولة ولكن يمكن تحسينها'
+};
+if (score >= 40) return {
+title: 'متوسطة',
+description: 'كلمة مرور ضعيفة وتحتاج للتحسين'
+};
+return {
+title: 'ضعيفة',
+description: 'كلمة مرور غير آمنة ويجب تغييرها فوراً'
+};
+}
+
+// ===== فاحص المنافذ =====
+function initPortScanner() {
+const startScanBtn = document.getElementById('startScan');
+const stopScanBtn = document.getElementById('stopScan');
+const quickScanBtn = document.getElementById('quickScan');
+const portsGrid = document.getElementById('portsGrid');
+
+let scanning = false;
+let scanInterval;
+
+if (startScanBtn) {
+startScanBtn.addEventListener('click', function() {
+if (scanning) return;
+
+scanning = true;
+startScanBtn.disabled = true;
+stopScanBtn.disabled = false;
+
+// إعادة تعيين النتائج
+portsGrid.innerHTML = '';
+
+// بدء المسح
+const startPort = parseInt(document.getElementById('startPort').value) || 1;
+const endPort = parseInt(document.getElementById('endPort').value) || 100;
+const totalPorts = endPort - startPort + 1;
+
+let scanned = 0;
+const progressBar = document.getElementById('scanProgressBar');
+
+scanInterval = setInterval(() => {
+if (scanned >= totalPorts) {
+finishScan();
+return;
+}
+
+const port = startPort + scanned;
+const isOpen = Math.random() > 0.9; // 10% فرصة أن يكون المنفذ مفتوحاً
+
+// إضافة المنفذ للشبكة
+addPortToGrid(port, isOpen);
+
+scanned++;
+const progress = (scanned / totalPorts) * 100;
+progressBar.style.width = `${progress}%`;
+document.getElementById('progressPercent').textContent = `${Math.round(progress)}%`;
+
+// تحديث الإحصائيات
+updateScanStats(portsGrid.children.length, scanned);
+}, 50);
+});
+}
+
+if (stopScanBtn) {
+stopScanBtn.addEventListener('click', function() {
+finishScan();
+});
+}
+
+if (quickScanBtn) {
+quickScanBtn.addEventListener('click', function() {
+document.getElementById('startPort').value = 1;
+document.getElementById('endPort').value = 100;
+startScanBtn.click();
+});
+}
+
+function finishScan() {
+scanning = false;
+clearInterval(scanInterval);
+startScanBtn.disabled = false;
+stopScanBtn.disabled = true;
+showNotification('اكتمل فحص المنافذ', 'success');
+}
+
+function addPortToGrid(port, isOpen) {
+const portItem = document.createElement('div');
+portItem.className = `port-item ${isOpen ? 'open' : 'closed'}`;
+portItem.innerHTML = `
+<div class="port-number">${port}</div>
+<div class="port-status ${isOpen ? 'open' : 'closed'}">
+${isOpen ? 'مفتوح' : 'مغلق'}
+</div>
+`;
+portsGrid.appendChild(portItem);
+}
+
+function updateScanStats(openPorts, totalPorts) {
+const scanStats = document.getElementById('scanStats');
+if (scanStats) {
+scanStats.textContent = `${openPorts} منافذ مفتوحة من ${totalPorts} منفذ مفحوص`;
+}
+}
+}
+
+// ===== محاكاة الهجمات =====
+function initAttackSimulator() {
+const startAttackBtn = document.getElementById('startAttack');
+const stopAttackBtn = document.getElementById('stopAttack');
+const resetAttackBtn = document.getElementById('resetAttack');
+const attackTypes = document.querySelectorAll('.attack-type');
+const attackLog = document.getElementById('attackLog');
+
+let attacking = false;
+let attackInterval;
+let attempts = 0;
+let startTime;
+
+// اختيار نوع الهجوم
+attackTypes.forEach(type => {
+type.addEventListener('click', function() {
+attackTypes.forEach(t => t.classList.remove('selected'));
+this.classList.add('selected');
+});
+});
+
+// بدء الهجوم
+if (startAttackBtn) {
+startAttackBtn.addEventListener('click', function() {
+if (attacking) return;
+
+attacking = true;
+startAttackBtn.disabled = true;
+stopAttackBtn.disabled = false;
+resetAttackBtn.disabled = true;
+
+attempts = 0;
+startTime = Date.now();
+attackLog.innerHTML = '';
+
+const targetPassword = document.getElementById('targetPassword').value;
+const attackType = document.querySelector('.attack-type.selected').dataset.type;
+
+// إضافة رسالة البدء
+addLogEntry('بدء الهجوم...', 'info');
+
+attackInterval = setInterval(() => {
+if (!attacking) return;
+
+attempts++;
+
+// تحديث الإحصائيات
+updateAttackStats();
+
+// محاولة كسر كلمة المرور
+const guessed = guessPassword(attackType, attempts, targetPassword);
+
+if (attempts % 10 === 0) {
+addLogEntry(`محاولة ${attempts}: جاري اختبار "${guessed}"`, 'info');
+}
+
+if (guessed === targetPassword) {
+addLogEntry(`تم كسر كلمة المرور! الكلمة هي: "${targetPassword}"`, 'success');
+finishAttack(true);
+}
+
+// إيقاف بعد عدد محدد من المحاولات
+if (attempts >= 500) {
+addLogEntry('فشل الهجوم بعد 500 محاولة', 'failed');
+finishAttack(false);
+}
+}, 50);
+});
+}
+
+// إيقاف الهجوم
+if (stopAttackBtn) {
+stopAttackBtn.addEventListener('click', function() {
+finishAttack(false);
+addLogEntry('تم إيقاف الهجوم', 'info');
+});
+}
+
+// إعادة التعيين
+if (resetAttackBtn) {
+resetAttackBtn.addEventListener('click', function() {
+attacking = false;
+clearInterval(attackInterval);
+
+startAttackBtn.disabled = false;
+stopAttackBtn.disabled = true;
+resetAttackBtn.disabled = false;
+
+attempts = 0;
+updateAttackStats();
+
+attackLog.innerHTML = `
+<div class="log-entry">
+<span class="log-time">[00:00:00]</span>
+<span class="log-message">جهز المحاكاة. اضغط "بدء المحاكاة" لبدء الهجوم.</span>
+</div>
+`;
+});
+}
+
+function finishAttack(success) {
+attacking = false;
+clearInterval(attackInterval);
+
+startAttackBtn.disabled = false;
+stopAttackBtn.disabled = true;
+resetAttackBtn.disabled = false;
+
+if (success) {
+showNotification('تم كسر كلمة المرور!', 'success');
+} else {
+showNotification('انتهى الهجوم', 'info');
+}
+}
+
+function addLogEntry(message, type) {
+const now = new Date();
+const timeString = `[${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}]`;
+
+const logEntry = document.createElement('div');
+logEntry.className = `log-entry ${type}`;
+logEntry.innerHTML = `
+<span class="log-time">${timeString}</span>
+<span class="log-message">${message}</span>
+`;
+
+attackLog.prepend(logEntry);
+}
+
+function guessPassword(type, attempt, target) {
+const commonPasswords = ['123456', 'password', '12345678', 'qwerty', '123456789'];
+
+switch(type) {
+case 'dictionary':
+return commonPasswords[attempt % commonPasswords.length] || 'password';
+case 'bruteforce':
+return generateBruteForceAttempt(attempt, target.length);
+case 'common':
+return commonPasswords[Math.min(attempt - 1, commonPasswords.length - 1)] || '123456';
+default:
+return 'test';
+}
+}
+
+function generateBruteForceAttempt(attempt, length) {
+const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+let result = '';
+
+let temp = attempt;
+for (let i = 0; i < length; i++) {
+result += chars[temp % chars.length];
+temp = Math.floor(temp / chars.length);
+}
+
+return result;
+}
+
+function updateAttackStats() {
+const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+const rate = (attempts / elapsed).toFixed(1);
+
+document.getElementById('attemptsCount').textContent = attempts;
+document.getElementById('elapsedTime').textContent = `${elapsed}s`;
+document.getElementById('attemptsRate').textContent = `${rate}/s`;
+document.getElementById('attackStatus').textContent = attacking ? 'جاري' : 'جاهز';
+}
+}
+
+// ===== إخفاء البيانات =====
+function initSteganography() {
+const uploadArea = document.getElementById('uploadArea');
+const imageUpload = document.getElementById('imageUpload');
+const previewImage = document.getElementById('previewImage');
+const processBtn = document.getElementById('processSteg');
+const downloadBtn = document.getElementById('downloadResult');
+const clearBtn = document.getElementById('clearSteg');
+
+let currentImage = null;
+
+// رفع الصورة
+if (uploadArea) {
+uploadArea.addEventListener('click', () => imageUpload.click());
+uploadArea.addEventListener('dragover', (e) => {
+e.preventDefault();
+uploadArea.style.borderColor = 'var(--primary)';
+});
+uploadArea.addEventListener('dragleave', () => {
+uploadArea.style.borderColor = 'var(--border-color)';
+});
+uploadArea.addEventListener('drop', (e) => {
+e.preventDefault();
+uploadArea.style.borderColor = 'var(--border-color)';
+
+const file = e.dataTransfer.files[0];
+if (file && file.type.startsWith('image/')) {
+loadImage(file);
+}
+});
+}
+
+if (imageUpload) {
+imageUpload.addEventListener('change', (e) => {
+const file = e.target.files[0];
+if (file) {
+loadImage(file);
+}
+});
+}
+
+function loadImage(file) {
+const reader = new FileReader();
+reader.onload = function(e) {
+currentImage = e.target.result;
+previewImage.src = currentImage;
+previewImage.style.display = 'block';
+document.querySelector('#imagePreview i').style.display = 'none';
+
+// تحديث سعة الإخفاء
+const capacity = Math.floor(file.size / 1024);
+document.getElementById('hidingCapacity').textContent = `${capacity} كيلوبايت`;
+document.getElementById('stegSecurity').textContent = capacity > 100 ? 'عالي' : 'متوسط';
+};
+reader.readAsDataURL(file);
+}
+
+// معالجة الصورة
+if (processBtn) {
+processBtn.addEventListener('click', function() {
+const action = document.getElementById('stegAction').value;
+const text = document.getElementById('secretText').value;
+
+if (!currentImage) {
+showNotification('يرجى رفع صورة أولاً', 'error');
+return;
+}
+
+if (action === 'hide' && !text) {
+showNotification('يرجى إدخال نص لإخفائه', 'error');
+return;
+}
+
+if (action === 'hide') {
+const result = simulateHideText(currentImage, text);
+document.getElementById('stegOutput').value = result;
+downloadBtn.disabled = false;
+showNotification('تم إخفاء النص في الصورة', 'success');
+} else {
+const extracted = simulateExtractText(currentImage);
+document.getElementById('stegOutput').value = extracted || 'لم يتم العثور على نص مخفي';
+showNotification('تم استخراج النص من الصورة', 'success');
+}
+});
+}
+
+// تنزيل النتيجة
+if (downloadBtn) {
+downloadBtn.addEventListener('click', function() {
+const output = document.getElementById('stegOutput').value;
+if (output) {
+downloadText(output, 'hidden_text.txt');
+}
+});
+}
+
+// مسح الكل
+if (clearBtn) {
+clearBtn.addEventListener('click', function() {
+currentImage = null;
+previewImage.src = '';
+previewImage.style.display = 'none';
+document.querySelector('#imagePreview i').style.display = 'block';
+document.getElementById('secretText').value = '';
+document.getElementById('stegOutput').value = '';
+document.getElementById('imageUpload').value = '';
+document.getElementById('hidingCapacity').textContent = '--';
+document.getElementById('stegSecurity').textContent = '--';
+downloadBtn.disabled = true;
+});
+}
+
+function simulateHideText(image, text) {
+return `تم إخفاء النص "${text.substring(0, 50)}${text.length > 50 ? '...' : ''}" في الصورة بنجاح.\n\nمعلومات الإخفاء:\n- الطول: ${text.length} حرف\n- الخوارزمية: LSB\n- الأمان: متوسط\n\nالصورة المعدلة جاهزة للتنزيل.`;
+}
+
+function simulateExtractText(image) {
+const texts = [
+'هذا نص مخفي في الصورة',
+'رسالة سرية: الاجتماع الساعة 3',
+'كلمة المرور: P@ssw0rd!2024',
+null
+];
+return texts[Math.floor(Math.random() * texts.length)];
+}
+
+function downloadText(text, filename) {
+const blob = new Blob([text], { type: 'text/plain' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+}
+}
+
+// ===== جدار الحماية =====
+function initFirewall() {
+const enableBtn = document.getElementById('enableFirewall');
+const disableBtn = document.getElementById('disableFirewall');
+const addRuleBtn = document.getElementById('addRule');
+const clearRulesBtn = document.getElementById('clearRules');
+const rulesTable = document.getElementById('rulesTableBody');
+const trafficLog = document.getElementById('trafficLog');
+const statusIndicator = document.getElementById('firewallStatus');
+const statusText = document.getElementById('firewallStatusText');
+
+let firewallEnabled = true;
+let ruleCounter = 2;
+
+// تمكين/تعطيل جدار الحماية
+if (enableBtn) {
+enableBtn.addEventListener('click', function() {
+firewallEnabled = true;
+updateFirewallStatus();
+addTrafficLog('تم تفعيل جدار الحماية', 'allowed');
+showNotification('تم تفعيل جدار الحماية', 'success');
+});
+}
+
+if (disableBtn) {
+disableBtn.addEventListener('click', function() {
+firewallEnabled = false;
+updateFirewallStatus();
+addTrafficLog('تم تعطيل جدار الحماية', 'blocked');
+showNotification('تم تعطيل جدار الحماية', 'warning');
+});
+}
+
+function updateFirewallStatus() {
+if (statusIndicator) {
+statusIndicator.classList.toggle('offline', !firewallEnabled);
+}
+if (statusText) {
+statusText.textContent = firewallEnabled ? 'نشط وجاهز للعمل' : 'معطل';
+}
+}
+
+// إضافة قاعدة
+if (addRuleBtn) {
+addRuleBtn.addEventListener('click', function() {
+const ip = document.getElementById('ruleIp').value.trim();
+const port = document.getElementById('rulePort').value.trim();
+const action = document.getElementById('ruleAction').value;
+
+if (!ip) {
+showNotification('يرجى إدخال عنوان IP', 'error');
+return;
+}
+
+ruleCounter++;
+const newRow = document.createElement('tr');
+newRow.innerHTML = `
+<td>${ip}</td>
+<td>${port || 'جميع'}</td>
+<td><span class="rule-type ${action}">${action === 'allow' ? 'السماح' : 'حظر'}</span></td>
+<td>
+<button class="password-action-btn" onclick="deleteRule(this)">
+<i class="fas fa-trash"></i>
+</button>
+</td>
+`;
+
+rulesTable.appendChild(newRow);
+
+// مسح الحقول
+document.getElementById('ruleIp').value = '';
+document.getElementById('rulePort').value = '';
+
+// إضافة للسجل
+addTrafficLog(`تمت إضافة قاعدة جديدة: ${action === 'allow' ? 'السماح' : 'حظر'} ${ip}:${port || 'جميع'}`, 'allowed');
+showNotification('تمت إضافة القاعدة', 'success');
+
+// محاكاة حركة مرور عشوائية
+simulateTraffic();
+});
+}
+
+// مسح جميع القواعد
+if (clearRulesBtn) {
+clearRulesBtn.addEventListener('click', function() {
+if (rulesTable.children.length > 0) {
+rulesTable.innerHTML = `
+<tr>
+<td>192.168.1.0/24</td>
+<td>جميع</td>
+<td><span class="rule-type allow">السماح</span></td>
+<td>
+<button class="password-action-btn" onclick="deleteRule(this)">
+<i class="fas fa-trash"></i>
+</button>
+</td>
+</tr>
+`;
+ruleCounter = 1;
+addTrafficLog('تم مسح جميع القواعد', 'blocked');
+showNotification('تم مسح جميع القواعد', 'success');
+}
+});
+}
+
+// محاكاة حركة المرور
+function simulateTraffic() {
+if (!firewallEnabled) return;
+
+const ips = ['192.168.1.10', '10.0.0.5', '172.16.0.23', '8.8.8.8'];
+const ports = [22, 80, 443, 3389];
+const actions = ['allowed', 'blocked'];
+
+const randomIp = ips[Math.floor(Math.random() * ips.length)];
+const randomPort = ports[Math.floor(Math.random() * ports.length)];
+const randomAction = actions[Math.floor(Math.random() * actions.length)];
+
+setTimeout(() => {
+addTrafficLog(`اتصال من ${randomIp} على المنفذ ${randomPort}`, randomAction);
+}, Math.random() * 3000 + 1000);
+}
+
+// إضافة للسجل
+function addTrafficLog(message, type) {
+const now = new Date();
+const timeString = now.toLocaleTimeString('ar-SA', {
+hour: '2-digit',
+minute: '2-digit',
+second: '2-digit'
+});
+
+const logItem = document.createElement('div');
+logItem.className = `log-item ${type}`;
+logItem.innerHTML = `
+<i class="fas fa-${type === 'allowed' ? 'check-circle' : 'ban'}"></i>
+<div class="log-content">
+<p>${message}</p>
+<span class="log-time">${timeString}</span>
+</div>
+`;
+
+trafficLog.prepend(logItem);
+
+// حفظ آخر 10 مدخلات فقط
+if (trafficLog.children.length > 10) {
+trafficLog.removeChild(trafficLog.lastChild);
+}
+}
+
+// بدء محاكاة حركة المرور
+setInterval(simulateTraffic, 5000);
+}
+
+// ===== وظائف مساعدة =====
+function showNotification(message, type = 'info') {
+// إنشاء عنصر الإشعار
+const notification = document.createElement('div');
+notification.className = `notification ${type}`;
+notification.innerHTML = `
+<div class="notification-icon">
+<i class="fas fa-${type === 'success' ? 'check-circle' :
+type === 'error' ? 'exclamation-circle' :
+type === 'warning' ? 'exclamation-triangle' :
+'info-circle'}"></i>
+</div>
+<div class="notification-content">
+<p>${message}</p>
+</div>
+<button class="notification-close">
+<i class="fas fa-times"></i>
+</button>
+`;
+
+// أنماط الإشعار
+notification.style.cssText = `
+position: fixed;
+top: 20px;
+left: 20px;
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+border-left: 4px solid ${type === 'success' ? 'var(--success)' :
+type === 'error' ? 'var(--danger)' :
+type === 'warning' ? 'var(--warning)' :
+'var(--info)'};
+padding: 15px 20px;
+border-radius: var(--radius-md);
+display: flex;
+align-items: center;
+gap: 15px;
+z-index: 9999;
+box-shadow: var(--shadow-lg);
+animation: slideIn 0.3s ease;
+max-width: 400px;
+`;
+
+document.body.appendChild(notification);
+
+// إغلاق الإشعار
+const closeBtn = notification.querySelector('.notification-close');
+closeBtn.onclick = () => {
+notification.style.animation = 'slideIn 0.3s ease reverse';
+setTimeout(() => notification.remove(), 300);
+};
+
+// إزالة تلقائية بعد 5 ثواني
+setTimeout(() => {
+if (notification.parentNode) {
+notification.style.animation = 'slideIn 0.3s ease reverse';
+setTimeout(() => notification.remove(), 300);
+}
+}, 5000);
+}
+
+function addHoverEffects() {
+// تأثيرات التحويم للبطاقات
+const cards = document.querySelectorAll('.tool-card, .algorithm-option, .attack-type');
+cards.forEach(card => {
+card.addEventListener('mouseenter', function() {
+this.style.transform = 'translateY(-5px)';
+});
+
+card.addEventListener('mouseleave', function() {
+this.style.transform = 'translateY(0)';
+});
+});
+
+// تأثيرات للأزرار
+const buttons = document.querySelectorAll('.btn, .tool-btn');
+buttons.forEach(btn => {
+btn.addEventListener('mouseenter', function() {
+this.style.transform = 'translateY(-2px)';
+});
+
+btn.addEventListener('mouseleave', function() {
+this.style.transform = 'translateY(0)';
+});
+});
+}
+
+function addClickEffects() {
+document.addEventListener('click', function(e) {
+if (e.target.tagName === 'BUTTON' || e.target.closest('button')) {
+const btn = e.target.tagName === 'BUTTON' ? e.target : e.target.closest('button');
+btn.style.transform = 'scale(0.95)';
+setTimeout(() => {
+btn.style.transform = '';
+}, 150);
+}
+});
+}
+
+function manageTextSizes() {
+// ضبط أحجام الخطوط بناءً على حجم الشاشة
+function adjustTextSizes() {
+const width = window.innerWidth;
+const html = document.documentElement;
+
+if (width < 480) {
+html.style.fontSize = '14px';
+} else if (width < 768) {
+html.style.fontSize = '15px';
+} else {
+html.style.fontSize = '16px';
+}
+}
+
+adjustTextSizes();
+window.addEventListener('resize', adjustTextSizes);
+}
+
+// ===== وظائف عامة للاستخدام =====
+window.deleteRule = function(button) {
+const row = button.closest('tr');
+if (row) {
+row.remove();
+showNotification('تم حذف القاعدة', 'success');
+}
+};
+</script>
+</body>
+</html>
